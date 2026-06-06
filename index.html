@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Portfolio Mock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:wght@400;500;600&family=Dancing+Script:wght@500;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-pills" aria-hidden="true">
+    <span class="bg-pill pill-a"></span>
+    <span class="bg-pill pill-b"></span>
+    <span class="bg-pill pill-c"></span>
+  </div>
+
+  <main>
+    <header class="info-bar info-bar-sticky" data-viewport="home">
+      <div class="info-wrap info-wrap-grid">
+        <div class="meta-block">
+          <p class="meta-label">Intro</p>
+          <p class="meta-value">Madhan Kumar/Independent Developer</p>
+        </div>
+        <div class="meta-block">
+          <p class="meta-label">Location</p>
+          <p class="meta-value" id="live-location-time">Chennai, India</p>
+        </div>
+        <div class="meta-block nav-block">
+          <p class="meta-label">Navigation</p>
+          <nav class="info-nav" aria-label="Primary">
+            <a href="#home">Home</a>
+            <span class="nav-sep">,</span>
+            <a href="#about">About</a>
+            <span class="nav-sep">,</span>
+            <a href="#projects">Portfolio</a>
+            <span class="nav-sep">,</span>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+        <div class="meta-block theme-block">
+          <p class="meta-label">Theme</p>
+          <div class="theme-toggle" role="group" aria-label="Theme">
+            <button type="button" class="theme-btn is-active" data-theme-value="light">Light Mode</button>
+            <span class="theme-sep">,</span>
+            <button type="button" class="theme-btn" data-theme-value="dark">Dark Mode</button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-panel">☰</button>
+      </div>
+      <div id="mobile-nav-panel" class="mobile-nav-panel" aria-hidden="true">
+        <button class="mobile-nav-close" type="button" aria-label="Close menu">×</button>
+        <nav class="mobile-nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Portfolio</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="mobile-theme">
+          <p class="meta-label">Theme</p>
+          <div class="theme-toggle theme-toggle-mobile" role="group" aria-label="Theme">
+            <button type="button" class="theme-btn is-active" data-theme-value="light">Light Mode</button>
+            <span class="theme-sep">,</span>
+            <button type="button" class="theme-btn" data-theme-value="dark">Dark Mode</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-art">
+            <div class="hero-canvas">
+              <h1 class="hero-title">
+                <span class="hero-title-accent">Creative</span>
+                <span>Software</span>
+                <span>Developer</span>
+              </h1>
+              <div class="hero-photo-wrap">
+                <img class="hero-photo" src="assets/atf-photo.jpg" alt="Portrait photo">
+                <div class="hero-skill-list">
+                  <p>Web Design (UI/UX)</p>
+                  <p>Motion Design</p>
+                  <p>Software Development</p>
+                </div>
+              </div>
+              <div class="hero-bottom-line left-line">
+                <p>Available for freelance</p>
+              </div>
+              <div class="hero-bottom-line center-line">
+                <p>I design web experiences for brands of all sizes.</p>
+                <p>I believe authentic storytelling is the key to engaging.</p>
+              </div>
+            </div>
+          </div>
+          <span class="hero-ribbon">Available for work</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Featured Projects</h2>
+         
+        </div>
+        <div class="projects-grid">
+          <article class="project-card project-card-animated is-details">
+            <div class="project-viewport">
+              <div class="project-face project-preview" aria-hidden="true">
+                <div class="preview-bar"></div>
+                <div class="preview-screen preview-theme-1">
+                  <iframe src="https://mrdbuilders.vercel.app/" title="MRD Builders preview" loading="lazy" tabindex="-1"></iframe>
+                </div>
+              </div>
+              <div class="project-face project-details">
+                <div class="project-tag">Construction</div>
+                <h3>MRD Builders</h3>
+                <p>Turnkey home construction site for Chennai — services, trust metrics, and WhatsApp lead capture.</p>
+                <a href="https://mrdbuilders.vercel.app/" target="_blank" rel="noopener noreferrer">View Site →</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card project-card-animated is-details">
+            <div class="project-viewport">
+              <div class="project-face project-preview" aria-hidden="true">
+                <div class="preview-bar"></div>
+                <div class="preview-screen preview-theme-2">
+                  <iframe src="https://oneprodstore.vercel.app/" title="One Prod Store preview" loading="lazy" tabindex="-1"></iframe>
+                </div>
+              </div>
+              <div class="project-face project-details">
+                <div class="project-tag">E-commerce</div>
+                <h3>One Prod Store</h3>
+                <p>Natural skincare storefront with product storytelling, eco-friendly positioning, and shop flow.</p>
+                <a href="https://oneprodstore.vercel.app/" target="_blank" rel="noopener noreferrer">View Site →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="round-grid-panel about-panel">
+          <div class="about-grid">
+            <div>
+              <h2>About Me</h2>
+              <p>
+                I design thoughtful digital products that merge visual storytelling,
+                brand clarity, and practical implementation.
+              </p>
+            </div>
+            <div class="skills">
+              <span>UI Systems</span>
+              <span>Brand Web</span>
+              <span>Motion</span>
+              <span>Front-end</span>
+              <span>Software Development</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-box">
+        <h2>Open for selected collaborations.</h2>
+        <p class="contact-meta">
+          <span class="contact-email">madhankumar.sde@gmail.com</span>
+          <span class="contact-sep contact-sep-before-phone"> · </span>
+          <span class="contact-phone">+91 99404 05826</span>
+          <span class="contact-sep contact-sep-before-city"> · </span>
+          <span class="contact-city">Chennai</span>
+        </p>
+        <a class="btn" href="#">Start a Project</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      const cards = document.querySelectorAll(".project-card-animated");
+      if (!cards.length) return;
+
+      let showPreview = false;
+      setInterval(function () {
+        showPreview = !showPreview;
+        cards.forEach(function (card) {
+          card.classList.toggle("is-preview", showPreview);
+          card.classList.toggle("is-details", !showPreview);
+        });
+      }, 2000);
+    })();
+
+    (function () {
+      const menuBtn = document.querySelector(".mobile-menu-btn");
+      const panel = document.querySelector("#mobile-nav-panel");
+      const closeBtn = document.querySelector(".mobile-nav-close");
+      if (!menuBtn || !panel || !closeBtn) return;
+
+      function setOpen(open) {
+        panel.classList.toggle("is-open", open);
+        panel.setAttribute("aria-hidden", String(!open));
+        menuBtn.setAttribute("aria-expanded", String(open));
+      }
+
+      menuBtn.addEventListener("click", function () {
+        setOpen(!panel.classList.contains("is-open"));
+      });
+
+      closeBtn.addEventListener("click", function () {
+        setOpen(false);
+      });
+
+      panel.addEventListener("click", function (event) {
+        if (event.target === panel) setOpen(false);
+      });
+
+      panel.querySelectorAll(".mobile-nav-links a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setOpen(false);
+        });
+      });
+    })();
+
+    (function () {
+      const el = document.getElementById("live-location-time");
+      if (!el) return;
+
+      const place = "Chennai, India";
+      const chennaiTimeZone = "Asia/Kolkata";
+
+      function formatChennaiTime() {
+        return new Intl.DateTimeFormat("en-IN", {
+          timeZone: chennaiTimeZone,
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true
+        }).format(new Date());
+      }
+
+      function render() {
+        el.textContent = place + " " + formatChennaiTime();
+      }
+
+      render();
+      setInterval(render, 30000);
+    })();
+
+    (function () {
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll(".theme-btn");
+      if (!buttons.length) return;
+
+      function setTheme(theme) {
+        const isDark = theme === "dark";
+        if (isDark) root.setAttribute("data-theme", "dark");
+        else root.removeAttribute("data-theme");
+        localStorage.setItem("theme", theme);
+
+        document.querySelectorAll(".theme-btn").forEach(function (btn) {
+          const active = btn.getAttribute("data-theme-value") === theme;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+      }
+
+      document.querySelectorAll(".theme-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setTheme(btn.getAttribute("data-theme-value"));
+        });
+      });
+
+      const saved = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+      setTheme(saved);
+    })();
+
+    (function () {
+      const bar = document.querySelector(".info-bar-sticky");
+      if (!bar) return;
+
+      const sections = ["home", "projects", "about", "contact"]
+        .map(function (id) {
+          return document.getElementById(id);
+        })
+        .filter(Boolean);
+
+      function syncViewportSurface() {
+        const probeY = bar.offsetHeight * 0.5;
+        let active = sections[0];
+
+        sections.forEach(function (section) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom > probeY) {
+            active = section;
+          }
+        });
+
+        bar.setAttribute("data-viewport", active.id);
+      }
+
+      syncViewportSurface();
+      window.addEventListener("scroll", syncViewportSurface, { passive: true });
+      window.addEventListener("resize", syncViewportSurface);
+    })();
+  </script>
+</body>
+</html>
