@@ -395,6 +395,7 @@ html[data-theme="dark"] .info-bar-sticky {
 .skills span,
 .contact-box p,
 .contact-box h2,
+.contact-pill,
 .btn,
 .btn-small,
 .btn-ghost,
@@ -417,7 +418,7 @@ html[data-theme="dark"] .info-bar-sticky {
 
 .project-card h3,
 .project-card a,
-.contact-box h2 {
+.contact-box h2:not(.contact-pill) {
   color: var(--atf-ui-text-color);
   font-weight: 500;
 }
@@ -602,6 +603,11 @@ html[data-theme="dark"] .info-bar-sticky {
 .section-head p {
   color: var(--atf-ui-label-color);
   margin-top: 0;
+}
+
+.section-head h2,
+.about-grid h2 {
+  font-weight: 700;
 }
 
 .projects-grid {
@@ -791,6 +797,19 @@ html[data-theme="dark"] .info-bar-sticky {
 .contact-box p {
   color: var(--atf-ui-label-color);
   margin: 0.35rem 0 0.9rem;
+}
+
+.contact-box .contact-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--swatch-dark);
+  background: var(--swatch-dark);
+  color: var(--btn-fg);
+  font-weight: 500;
+  padding: 0.42rem 1rem;
+  margin: 0 0 0.35rem;
 }
 
 .contact-meta .contact-sep-before-phone,
@@ -1050,6 +1069,7 @@ html[data-theme="dark"] .info-bar-sticky {
   .about-grid p,
   .skills span,
   .contact-box h2,
+  .contact-pill,
   .contact-box p,
   .btn,
   .mobile-nav-links a {
@@ -1202,6 +1222,7 @@ html[data-theme="dark"] .info-bar-sticky {
   .about-grid p,
   .skills span,
   .contact-box h2,
+  .contact-pill,
   .contact-box p,
   .btn,
   .mobile-nav-links a {
