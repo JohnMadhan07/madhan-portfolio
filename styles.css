@@ -1170,9 +1170,10 @@ html[data-theme="dark"] .info-bar-sticky {
    ------------------------------------------------------------------ */
 
 @media (max-width: 940px) {
-  /* Snap gently so taller sections can scroll freely on touch */
-  html {
-    scroll-snap-type: y proximity;
+  /* Later projects get their own snap stop, so tall Work still pages cleanly */
+  .work-row + .work-row {
+    scroll-snap-align: start;
+    scroll-margin-top: calc(var(--info-bar-height) + 1rem);
   }
 
   .mobile-menu-btn {
@@ -1215,10 +1216,10 @@ html[data-theme="dark"] .info-bar-sticky {
     padding: 0.35rem 0;
   }
 
-  /* Previews have no hover on touch, so show them in colour */
+  /* No hover on touch: previews turn colour as they scroll into view */
   @media (hover: none) {
-    .work-shot {
-      filter: none;
+    .work-shot.in-view {
+      filter: grayscale(0%);
     }
   }
 
@@ -1246,17 +1247,11 @@ html[data-theme="dark"] .info-bar-sticky {
     justify-content: space-evenly;
   }
 
-  /* Sections size to their content on phones */
   #projects.section,
   #about.section,
   #contact.section {
-    min-height: auto;
     padding-top: calc(var(--info-bar-height) + 1.4rem);
-    padding-bottom: 2.6rem;
-  }
-
-  #contact.section {
-    min-height: 100dvh;
+    padding-bottom: 2rem;
   }
 
   .work-row {
@@ -1277,5 +1272,45 @@ html[data-theme="dark"] .info-bar-sticky {
   .credits-row > div:last-child {
     grid-template-columns: 6.2em minmax(0, 1fr);
     gap: 0.6rem;
+  }
+}
+
+/* Hero skills as a small hairline-ruled list under the photo */
+@media (max-width: 940px) {
+  .hero-skill-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 0.7rem;
+    width: min(172px, 48vw);
+    border-bottom: var(--rule);
+  }
+
+  .hero-card .hero-skill-list p {
+    padding: 0.28rem 0;
+    border-top: var(--rule);
+    font-size: var(--body-size);
+    line-height: 1.3;
+    color: var(--atf-ui-text-color);
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .hero-skill-list p::after {
+    color: var(--accent);
+    font-size: 0.85em;
+  }
+
+  .hero-skill-list p:nth-child(1)::after { content: "01"; }
+  .hero-skill-list p:nth-child(2)::after { content: "02"; }
+  .hero-skill-list p:nth-child(3)::after { content: "03"; }
+}
+
+@media (max-width: 640px) {
+  .hero-skill-list {
+    width: min(210px, 56vw);
   }
 }
