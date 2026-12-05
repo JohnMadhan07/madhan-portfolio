@@ -1314,3 +1314,39 @@ html[data-theme="dark"] .info-bar-sticky {
     width: min(210px, 56vw);
   }
 }
+
+/* Phones: fewer rules. Keep section and between-project dividers, use space elsewhere */
+@media (max-width: 640px) {
+  .work-list {
+    border-bottom: none;
+  }
+
+  .work-row:first-child,
+  .about-row {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .credits > div,
+  .credits > div:last-child,
+  .credits-row,
+  .credits-row > div,
+  .credits-row > div:last-child {
+    border: none;
+  }
+
+  .credits > div,
+  .credits-row > div,
+  .credits-row > div:last-child {
+    padding: 0.3rem 0;
+  }
+
+  .hero-skill-list {
+    border-bottom: none;
+  }
+
+  .hero-card .hero-skill-list p {
+    border-top: none;
+    padding: 0.12rem 0;
+  }
+}
