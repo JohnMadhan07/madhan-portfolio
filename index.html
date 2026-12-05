@@ -287,18 +287,22 @@
         })
         .filter(Boolean);
 
-      function syncViewportSurface() {
-        const probeY = bar.offsetHeight * 0.5;
-        let active = sections[0];
-
+      function sectionAt(y) {
+        let found = sections[0];
         sections.forEach(function (section) {
           const rect = section.getBoundingClientRect();
-          if (rect.top <= probeY && rect.bottom > probeY) {
-            active = section;
-          }
+          if (rect.top <= y && rect.bottom > y) found = section;
         });
+        return found;
+      }
 
-        bar.setAttribute("data-viewport", active.id);
+      function syncViewportSurface() {
+        // Bar colour follows what sits behind the bar itself
+        bar.setAttribute("data-viewport", sectionAt(bar.offsetHeight * 0.5).id);
+
+        // Active nav item follows the section filling the screen below the bar
+        const probe = bar.offsetHeight + (window.innerHeight - bar.offsetHeight) * 0.35;
+        const active = sectionAt(probe);
         document.querySelectorAll("[data-section]").forEach(function (link) {
           if (link.getAttribute("data-section") === active.id) link.setAttribute("aria-current", "true");
           else link.removeAttribute("aria-current");
