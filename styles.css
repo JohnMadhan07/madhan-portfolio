@@ -1164,3 +1164,118 @@ html[data-theme="dark"] .info-bar-sticky {
     border-top: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Mobile and tablet polish
+   ------------------------------------------------------------------ */
+
+@media (max-width: 940px) {
+  /* Snap gently so taller sections can scroll freely on touch */
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .mobile-menu-btn {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+  }
+
+  /* Solid panel anchored to the bar (no nested blur artefacts) */
+  .mobile-nav-panel {
+    top: calc(100% + 0.35rem);
+    right: 0.7rem;
+    background: var(--panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: var(--rule);
+  }
+
+  .mobile-nav-links {
+    gap: 0;
+  }
+
+  .mobile-nav-links a {
+    display: block;
+    padding: 0.55rem 0.2rem;
+  }
+
+  .mobile-nav-links a[aria-current="true"] {
+    color: var(--accent);
+  }
+
+  .mobile-nav-close {
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-theme .theme-btn {
+    padding: 0.35rem 0;
+  }
+
+  /* Previews have no hover on touch, so show them in colour */
+  @media (hover: none) {
+    .work-shot {
+      filter: none;
+    }
+  }
+
+  .work-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .closing-email,
+  .credits dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 640px) {
+  /* One-line labels in the bar keep it short */
+  .intro-role {
+    display: none;
+  }
+
+  .hero-photo {
+    width: min(210px, 56vw);
+  }
+
+  .hero-canvas {
+    justify-content: space-evenly;
+  }
+
+  /* Sections size to their content on phones */
+  #projects.section,
+  #about.section,
+  #contact.section {
+    min-height: auto;
+    padding-top: calc(var(--info-bar-height) + 1.4rem);
+    padding-bottom: 2.6rem;
+  }
+
+  #contact.section {
+    min-height: 100dvh;
+  }
+
+  .work-row {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .credits > div {
+    grid-template-columns: 6.2em minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .about-text {
+    max-width: none;
+  }
+
+  .credits-row > div,
+  .credits-row > div:last-child {
+    grid-template-columns: 6.2em minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+}
