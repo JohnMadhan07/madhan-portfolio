@@ -1350,3 +1350,38 @@ html[data-theme="dark"] .info-bar-sticky {
     padding: 0.12rem 0;
   }
 }
+
+/* iPad and up: lighter rules. No rule under headings or at list ends;
+   detail rows keep only the dividers between them */
+@media (min-width: 641px) {
+  .work-list {
+    border-bottom: none;
+  }
+
+  .work-row:first-child,
+  .about-row {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .credits > div:first-child {
+    border-top: none;
+  }
+
+  .credits > div:last-child {
+    border-bottom: none;
+  }
+
+  .credits-row {
+    border-bottom: none;
+  }
+
+  .hero-skill-list {
+    border-bottom: none;
+  }
+
+  .hero-card .hero-skill-list p {
+    border-top: none;
+    padding: 0.1rem 0;
+  }
+}
