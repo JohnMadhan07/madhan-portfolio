@@ -1164,3 +1164,224 @@ html[data-theme="dark"] .info-bar-sticky {
     border-top: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Mobile and tablet polish
+   ------------------------------------------------------------------ */
+
+@media (max-width: 940px) {
+  /* Later projects get their own snap stop, so tall Work still pages cleanly */
+  .work-row + .work-row {
+    scroll-snap-align: start;
+    scroll-margin-top: calc(var(--info-bar-height) + 1rem);
+  }
+
+  .mobile-menu-btn {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+  }
+
+  /* Solid panel anchored to the bar (no nested blur artefacts) */
+  .mobile-nav-panel {
+    top: calc(100% + 0.35rem);
+    right: 0.7rem;
+    background: var(--panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: var(--rule);
+  }
+
+  .mobile-nav-links {
+    gap: 0;
+  }
+
+  .mobile-nav-links a {
+    display: block;
+    padding: 0.55rem 0.2rem;
+  }
+
+  .mobile-nav-links a[aria-current="true"] {
+    color: var(--accent);
+  }
+
+  .mobile-nav-close {
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-theme .theme-btn {
+    padding: 0.35rem 0;
+  }
+
+  /* No hover on touch: previews turn colour as they scroll into view */
+  @media (hover: none) {
+    .work-shot.in-view {
+      filter: grayscale(0%);
+    }
+  }
+
+  .work-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .closing-email,
+  .credits dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 640px) {
+  /* One-line labels in the bar keep it short */
+  .intro-role {
+    display: none;
+  }
+
+  .hero-photo {
+    width: min(210px, 56vw);
+  }
+
+  .hero-canvas {
+    justify-content: space-evenly;
+  }
+
+  #projects.section,
+  #about.section,
+  #contact.section {
+    padding-top: calc(var(--info-bar-height) + 1.4rem);
+    padding-bottom: 2rem;
+  }
+
+  .work-row {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .credits > div {
+    grid-template-columns: 6.2em minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .about-text {
+    max-width: none;
+  }
+
+  .credits-row > div,
+  .credits-row > div:last-child {
+    grid-template-columns: 6.2em minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+}
+
+/* Hero skills as a small hairline-ruled list under the photo */
+@media (max-width: 940px) {
+  .hero-skill-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 0.7rem;
+    width: min(172px, 48vw);
+    border-bottom: var(--rule);
+  }
+
+  .hero-card .hero-skill-list p {
+    padding: 0.28rem 0;
+    border-top: var(--rule);
+    font-size: var(--body-size);
+    line-height: 1.3;
+    color: var(--atf-ui-text-color);
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .hero-skill-list p::after {
+    color: var(--accent);
+    font-size: 0.85em;
+  }
+
+  .hero-skill-list p:nth-child(1)::after { content: "01"; }
+  .hero-skill-list p:nth-child(2)::after { content: "02"; }
+  .hero-skill-list p:nth-child(3)::after { content: "03"; }
+}
+
+@media (max-width: 640px) {
+  .hero-skill-list {
+    width: min(210px, 56vw);
+  }
+}
+
+/* Phones: fewer rules. Keep section and between-project dividers, use space elsewhere */
+@media (max-width: 640px) {
+  .work-list {
+    border-bottom: none;
+  }
+
+  .work-row:first-child,
+  .about-row {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .credits > div,
+  .credits > div:last-child,
+  .credits-row,
+  .credits-row > div,
+  .credits-row > div:last-child {
+    border: none;
+  }
+
+  .credits > div,
+  .credits-row > div,
+  .credits-row > div:last-child {
+    padding: 0.3rem 0;
+  }
+
+  .hero-skill-list {
+    border-bottom: none;
+  }
+
+  .hero-card .hero-skill-list p {
+    border-top: none;
+    padding: 0.12rem 0;
+  }
+}
+
+/* iPad and up: lighter rules. No rule under headings or at list ends;
+   detail rows keep only the dividers between them */
+@media (min-width: 641px) {
+  .work-list {
+    border-bottom: none;
+  }
+
+  .work-row:first-child,
+  .about-row {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .credits > div:first-child {
+    border-top: none;
+  }
+
+  .credits > div:last-child {
+    border-bottom: none;
+  }
+
+  .credits-row {
+    border-bottom: none;
+  }
+
+  .hero-skill-list {
+    border-bottom: none;
+  }
+
+  .hero-card .hero-skill-list p {
+    border-top: none;
+    padding: 0.1rem 0;
+  }
+}
